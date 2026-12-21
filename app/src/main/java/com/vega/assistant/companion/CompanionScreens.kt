@@ -1451,7 +1451,7 @@ fun CompanionChatScreen(vm: CompanionViewModel, onBack: () -> Unit, onRunTask: (
 private fun ReachOutDialog(vm: CompanionViewModel, name: String, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) vm.setReachOut(true)
+        if (granted) vm.setReachOutEnabled(true)
     }
     var voiceFirst by remember { mutableStateOf(CompanionStore.voiceFirst(context)) }
     var speakNudge by remember { mutableStateOf(CompanionStore.speakNudges(context)) }
@@ -1485,11 +1485,11 @@ private fun ReachOutDialog(vm: CompanionViewModel, name: String, onDismiss: () -
                     Switch(
                         checked = vm.reachOut,
                         onCheckedChange = { on ->
-                            if (!on) vm.setReachOut(false)
+                            if (!on) vm.setReachOutEnabled(false)
                             else if (Build.VERSION.SDK_INT >= 33 &&
                                 ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                             ) askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            else vm.setReachOut(true)
+                            else vm.setReachOutEnabled(true)
                         }
                     )
                 }

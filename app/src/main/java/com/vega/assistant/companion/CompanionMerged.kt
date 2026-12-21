@@ -315,7 +315,7 @@ class CompanionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Turns the scheduled "first message" on or off (default off). Returns false if it could not be turned on. */
-    fun setReachOut(on: Boolean) {
+    fun setReachOutEnabled(on: Boolean) {
         reachOut = on
         CompanionStore.setReachOutFirst(appCtx, on)
         if (on && enabled) CompanionNudger.schedule(appCtx) else CompanionNudger.cancel(appCtx)
